@@ -1,228 +1,120 @@
-﻿import React, { useState } from "react";
-import profile from "../assets/profile.png";
-import resume from "../assets/Khalik_Khan25_Resume.pdf";
-
-
+import { useState } from "react";
 import {
-  FaHome,
-  FaUser,
-  FaCode,
-  FaProjectDiagram,
-  FaEnvelope,
+  FaBars,
   FaBriefcase,
-  FaCertificate,
-  FaGithub,
-  FaLinkedin,
+  FaCode,
+  FaDownload,
+  FaHome,
+  FaTimes,
+  FaUser,
 } from "react-icons/fa";
+import resumeUrl from "../assets/Khalik_Khan_AI_ML_Engineer_28_December.pdf";
 
-function Navbar({ activeSection, setActiveSection, theme, setTheme }) {
+const navItems = [
+  { id: "home", label: "Home", icon: <FaHome /> },
+  { id: "about", label: "About", icon: <FaUser /> },
+  { id: "skills", label: "Skills", icon: <FaCode /> },
+  { id: "projects", label: "Projects", icon: <FaBriefcase /> },
+];
+
+function Navbar({ activeSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const themeStyles = {
-    professional: {
-      navActive: "bg-blue-500/20 border-blue-400 text-blue-300 shadow-[0_0_10px_#3b82f6]",
-      navHover: "hover:bg-blue-600/20 hover:border-blue-400 hover:shadow-[0_0_8px_#3b82f6]",
-      indicator: "bg-blue-400",
-    },
-    corporate: {
-      navActive: "bg-emerald-500/20 border-emerald-400 text-emerald-300 shadow-[0_0_10px_#34d399]",
-      navHover: "hover:bg-emerald-600/20 hover:border-emerald-400 hover:shadow-[0_0_8px_#34d399]",
-      indicator: "bg-emerald-400",
-    },
-    modern: {
-      navActive: "bg-pink-500/20 border-pink-400 text-pink-300 shadow-[0_0_10px_#fb7185]",
-      navHover: "hover:bg-pink-600/20 hover:border-pink-400 hover:shadow-[0_0_8px_#fb7185]",
-      indicator: "bg-pink-400",
-    },
-  };
-
-  const navItem = (id, icon, label) => (
-    <li className="relative group cursor-pointer">
-      <span
-        className={`absolute left-0 top-0 h-full w-1 rounded-r-lg transition-all duration-300 ${
-          activeSection === id
-            ? themeStyles[theme].indicator
-            : "bg-transparent group-hover:bg-blue-400"
-        }`}
-      ></span>
-
-      <div
-        onClick={() => {
-          setActiveSection(id);
-          setMenuOpen(false);
-        }}
-        className={`flex items-center gap-3 px-5 py-3 rounded-xl border transition-all duration-300 ml-2 ${
-          activeSection === id
-            ? themeStyles[theme].navActive
-            : `${themeStyles[theme].navHover} bg-[#1e293b] border-gray-700`
-        }`}
-      >
-        {icon}
-        {label}
-      </div>
-    </li>
-  );
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <>
-      <div className="fixed top-0 left-0 right-0 z-50 md:hidden bg-[#0f172a] border-b border-slate-800 px-4 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <img
-            src={profile}
-            alt="Khalik Khan"
-            className="w-12 h-12 rounded-full border-2 border-blue-500"
-          />
-          <div>
-            <p className="text-sm font-semibold text-white">Khalik Khan</p>
-            <p className="text-[11px] text-slate-400">Data Science Developer</p>
-          </div>
-        </div>
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="rounded-lg border border-slate-700 px-3 py-2 text-sm text-white hover:bg-slate-800 transition"
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        <a
+          href="#home"
+          onClick={closeMenu}
+          className="flex shrink-0 items-center gap-3 text-left"
+          aria-label="Khalik Khan, home"
         >
-          {menuOpen ? "Close" : "Menu"}
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-cyan-400/50 bg-cyan-500/10 text-sm font-bold text-cyan-200">
+            KK
+          </span>
+          <span>
+            <span className="block text-sm font-semibold tracking-wide text-white">Khalik Khan</span>
+            <span className="block text-[9px] uppercase tracking-[0.24em] text-slate-400">
+              AI / ML Engineer
+            </span>
+          </span>
+        </a>
+
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:flex">
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              aria-current={activeSection === item.id ? "location" : undefined}
+              className={`rounded-full border px-3 py-2 text-xs font-medium transition-colors ${
+                activeSection === item.id
+                  ? "border-blue-400/50 bg-blue-500/10 text-sky-200"
+                  : "border-transparent text-slate-300 hover:border-slate-700 hover:bg-slate-900 hover:text-white"
+              }`}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <a
+          href={resumeUrl}
+          download="Khalik_Khan_AI_ML_Engineer_Resume.pdf"
+          className="hidden shrink-0 items-center gap-2 rounded-full bg-blue-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-400 sm:inline-flex"
+        >
+          <FaDownload aria-hidden="true" className="text-xs" />
+          Download CV
+        </a>
+
+        <button
+          type="button"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-lg text-white xl:hidden"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+        >
+          {menuOpen ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
         </button>
       </div>
 
       {menuOpen && (
-        <div className="fixed top-16 left-0 right-0 bottom-0 z-40 overflow-auto bg-[#0f172a] px-4 py-6 md:hidden">
-          <ul className="flex flex-col gap-4">
-            {navItem("hero", <FaHome />, "Home")}
-            {navItem("about", <FaUser />, "About")}
-            {navItem("skills", <FaCode />, "Skills")}
-            {navItem("projects", <FaProjectDiagram />, "Projects")}
-            {navItem("internship", <FaBriefcase />, "Internship")}
-            {navItem("certifications", <FaCertificate />, "Certifications")}
-            {navItem("contact", <FaEnvelope />, "Contact")}
-          </ul>
-
-          <div className="mt-8 space-y-4">
-            <div className="flex justify-center gap-5 text-xl">
+        <div
+          id="mobile-navigation"
+          className="border-t border-slate-800 bg-slate-950/95 xl:hidden"
+        >
+          <nav aria-label="Mobile navigation" className="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6">
+            {navItems.map((item) => (
               <a
-                href="https://github.com/Khalikhan25"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-blue-400 transition"
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={closeMenu}
+                aria-current={activeSection === item.id ? "location" : undefined}
+                className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-sm transition-colors ${
+                  activeSection === item.id
+                    ? "border-blue-400/50 bg-blue-500/10 text-sky-200"
+                    : "border-transparent text-slate-200 hover:border-slate-700 hover:bg-slate-900"
+                }`}
               >
-                <FaGithub />
+                <span aria-hidden="true">{item.icon}</span>
+                {item.label}
               </a>
-              <a
-                href="https://in.linkedin.com/in/khalik-khan-b54a89315"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-blue-400 transition"
-              >
-                <FaLinkedin />
-              </a>
-            </div>
-            <div className="space-y-3">
-              <h4 className="text-sm uppercase tracking-[0.3em] text-slate-400">Theme</h4>
-              <div className="flex gap-3">
-                {[
-                  { id: "professional", label: "Pro" },
-                  { id: "corporate", label: "Corp" },
-                  { id: "modern", label: "Modern" },
-                ].map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => setTheme(item.id)}
-                    className={`rounded-full px-3 py-2 text-xs font-semibold transition ${
-                      theme === item.id
-                        ? "bg-white text-slate-950"
-                        : "bg-slate-800 text-slate-300 hover:bg-slate-700"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-            {/* Resume Download */}
-              <a
-                href={resume}
-                download
-                className="border border-blue-400 px-6 py-2 rounded-lg hover:bg-blue-400 hover:text-black transition"
-                >
-               Download Resume
-              </a>
-          </div>
+            ))}
+            <a
+              href={resumeUrl}
+              download="Khalik_Khan_AI_ML_Engineer_Resume.pdf"
+              onClick={closeMenu}
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-blue-500 px-4 py-3 text-sm font-semibold text-white"
+            >
+              <FaDownload aria-hidden="true" />
+              Download CV
+            </a>
+          </nav>
         </div>
       )}
-
-      <aside className="hidden md:flex fixed left-0 top-0 h-screen w-64 bg-[#0f172a] text-white flex-col justify-between py-8 px-6 shadow-2xl z-50">
-        <div className="text-center">
-          <img
-            src={profile}
-            alt="Khalik Khan"
-            className="w-28 h-28 rounded-full mx-auto border-4 border-blue-500 shadow-lg"
-          />
-
-          <h2 className="mt-4 text-xl font-semibold">Khalik Khan</h2>
-          <p className="text-sm text-gray-400">Data Science Developer</p>
-        </div>
-
-        <ul className="flex flex-col gap-4 mt-10 text-lg">
-          {navItem("hero", <FaHome />, "Home")}
-          {navItem("about", <FaUser />, "About")}
-          {navItem("skills", <FaCode />, "Skills")}
-          {navItem("projects", <FaProjectDiagram />, "Projects")}
-          {navItem("internship", <FaBriefcase />, "Internship")}
-          {navItem("certifications", <FaCertificate />, "Certifications")}
-          {navItem("contact", <FaEnvelope />, "Contact")}
-        </ul>
-
-        <div className="text-center space-y-4">
-          <div className="flex justify-center gap-5 text-xl">
-            <a
-              href="https://github.com/KhalikKhan25"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-blue-400 transition"
-            >
-              <FaGithub />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/Khalik-khan-b54a89315"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-blue-400 transition"
-            >
-              <FaLinkedin />
-            </a>
-          </div>
-          <div className="space-y-3">
-            <h4 className="text-sm uppercase tracking-[0.3em] text-slate-400">Theme</h4>
-            <div className="flex gap-3 justify-center">
-              {[
-                { id: "professional", label: "Pro" },
-                { id: "corporate", label: "Corp" },
-                { id: "modern", label: "Modern" },
-              ].map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => setTheme(item.id)}
-                  className={`rounded-full px-3 py-2 text-xs font-semibold transition ${
-                    theme === item.id
-                      ? "bg-white text-slate-950"
-                      : "bg-slate-800 text-slate-300 hover:bg-slate-700"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          </div>
-          <a
-            href="/src/assets/Khalik_Khan25_Resume.pdf"
-            download
-            className="block bg-blue-500 py-2 rounded-lg hover:bg-blue-600 transition"
-          >
-            Download Resume
-          </a>
-        </div>
-      </aside>
-    </>
+    </header>
   );
 }
 

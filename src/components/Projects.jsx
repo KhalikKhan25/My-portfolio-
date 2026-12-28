@@ -1,146 +1,73 @@
-﻿import React from "react";
-const soilQualityVideo = "/videos/soil-quality-analysis.mp4";
-const modernBankingVideo = "/videos/modern-digital-banking.mp4";
-const heartVideo = "/videos/heart-deseas.mp4";
-const inflationAnalysis = "/videos/inflation-analysis.mp4";
-const QuizGenerator = "/videos/quiz-generator.mp4";
+import { FaArrowRight, FaGithub, FaPlay } from "react-icons/fa";
+
 const projects = [
   {
-    title: "Power BI Dashboard - Global Inflation Analysis",
-    summary: "Interactive Power BI dashboard delivering comparative inflation analysis across countries with clear KPI tracking and stakeholder-ready insights.",
-    highlights: [
-      "Interactive visuals with slicers, drill-through and custom tooltips.",
-      "Advanced DAX measures for comparative time-series and index calculations.",
-      "Packaged insights and recommendations for executive stakeholders.",
-    ],
-    tools: ["Power BI", "DAX", "Excel", "SQL"],
+    number: "01",
+    title: "AI-Powered Voice Calling Agent",
+    description:
+      "Real-time two-way AI conversations with automated outbound calls, business knowledge management, transcripts, recordings, summaries, and call history.",
+    tech: ["Python", "FastAPI", "PostgreSQL", "LLM", "Telephony APIs"],
+    demo: "https://www.youtube.com/watch?v=edVzOp99Z24&t=24s",
+    github: "https://github.com/KhalikKhan25/AI_VOICE_CALLING_AGENT",
   },
   {
-    title: "Soil Quality Recommendation System",
-    summary: "Full-stack ML system that predicts soil health and recommends optimized fertilizer strategies via a responsive web dashboard.",
-    highlights: [
-      "Trained and validated models on multi-source agronomic datasets.",
-      "Served recommendations through a Flask API and interactive dashboard.",
-      "Enabled farm-level insights and exportable advisory reports.",
-    ],
-    tools: ["Python", "Flask", "scikit-learn", "Pandas"],
-  },
-  {
-    title: "Modern Digital Banking Dashboard",
-    summary: "Responsive banking dashboard prototype showcasing role-based views, transaction analytics, and account management workflows.",
-    highlights: [
-      "Role-aware interfaces for customers and administrators.",
-      "Integrated analytics panels for transaction trends and reporting.",
-      "Responsive components optimized for desktop and tablet use.",
-    ],
-    tools: ["React", "JavaScript", "Tailwind CSS", "CSS"],
-  },
-  {
+    number: "02",
     title: "AI Quiz Generator",
-    summary: "Implemented an AI-powered quiz creation tool that generates topic-based questions for fast learning and practice.",
-    highlights: [
-      "Generated quiz content from user-provided prompts.",
-      "Streamlined content creation with AI assistance.",
-      "Delivered a user-friendly quiz preview workflow.",
-    ],
-    tools: ["React", "OpenAI API", "JavaScript", "Node.js"],
+    description:
+      "Generates multiple-choice questions from topics, notes, text, and PDF documents using GPT-powered processing and structured JSON responses.",
+    tech: ["Python", "OpenAI API", "FastAPI", "React.js", "PDF Processing"],
+    demo: "https://youtu.be/Bwwr1CIGuiE",
+    github: "https://github.com/KhalikKhan25/QuizGenerator",
   },
   {
-    title: "Heart Disease Prediction App",
-    summary: "Built a predictive model to assess heart disease risk using patient data, with a focus on accuracy and medical insights.",
-    highlights: [
-      "Designed a Random Forest model for risk classification.",
-      "Evaluated model performance with clear metrics.",
-      "Enabled data-driven predictions for early detection support.",
-    ],
-    tools: ["Python", "scikit-learn", "NumPy", "Pandas"],
+    number: "03",
+    title: "Soil Quality & Crop Recommendation",
+    description:
+      "Analyzes soil parameters and recommends suitable crops and fertilizers through an ML/DL workflow that achieved 96% model accuracy.",
+    tech: ["Python", "scikit-learn", "TensorFlow", "CNN", "Flask", "Firebase"],
+    demo: "https://www.youtube.com/watch?v=36qj2HnVPOs",
   },
 ];
 
-function slugify(text) {
-  return text
-    .toString()
-    .toLowerCase()
-    .replace(/\s+/g, "-")
-    .replace(/[^a-z0-9\-]/g, "")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-
-const videoMap = {
-  "Soil Quality Recommendation System": soilQualityVideo,
-  "Modern Digital Banking Dashboard": modernBankingVideo,
-  "Heart Disease Prediction App": heartVideo,
-  "Power BI Dashboard - Global Inflation Analysis": inflationAnalysis,
-  "AI Quiz Generator": QuizGenerator,
-};
-
 function Projects() {
   return (
-    <section id="projects" className="projects-section min-h-screen px-4 py-20 sm:px-6 sm:py-24 text-white">
-      <div className="projects-decorations pointer-events-none">
-        <div className="projects-glow projects-glow-1"></div>
-        <div className="projects-glow projects-glow-2"></div>
-      </div>
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="text-center mb-12">
-          <p className="text-sm uppercase tracking-[0.4em] text-cyan-300 mb-3">Portfolio</p>
-          <h2 className="text-4xl font-bold text-white">Projects & Professional Work</h2>
-          <p className="mt-4 text-slate-400 max-w-2xl mx-auto">
-            A selection of real-world projects demonstrating my ability to deliver analytics solutions, intelligent applications, and modern web experiences.
+    <section id="projects" className="scroll-mt-24 px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-cyan-300">Selected Work</p>
+          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Projects that solve real problems</h2>
+          <p className="mt-5 text-lg leading-relaxed text-slate-300">
+            Applied AI and engineering projects spanning voice automation, content generation,
+            retrieval, machine learning, and full-stack systems.
           </p>
         </div>
 
-        <div className="grid gap-8">
-          {projects.map((project, index) => {
-            const videoSrc = videoMap[project.title] || `/videos/${slugify(project.title)}.mp4`;
-
-            return (
-              <div
-                key={index}
-                className="group rounded-[24px] border border-slate-700 bg-slate-900/80 p-6 shadow-2xl shadow-slate-950/40 transition duration-300 hover:-translate-y-1 hover:border-cyan-400"
-              >
-                <div className="flex flex-col lg:flex-row items-start gap-6">
-                  <div className="w-full lg:w-1/2">
-                    <div className="relative w-full h-[260px] overflow-hidden rounded-[24px] bg-black shadow-inner">
-                      <video
-                        controls
-                        autoPlay
-                        muted
-                        playsInline
-                        loop
-                        preload="auto"
-                        className="relative z-10 block w-full h-full object-cover"
-                      >
-                        <source src={videoSrc} type="video/mp4" />
-                        Your browser does not support the video tag.
-                      </video>
-                    </div>
-                  </div>
-
-                  <div className="flex-1 lg:w-1/2">
-                    <h3 className="text-2xl font-semibold text-white mb-3">{project.title}</h3>
-                    <p className="text-slate-300 mb-5">{project.summary}</p>
-                    <div className="space-y-3 mb-6">
-                      {project.highlights.map((highlight, highlightIndex) => (
-                        <p key={highlightIndex} className="flex gap-3 text-slate-300">
-                          <span className="mt-1 inline-flex h-2.5 w-2.5 rounded-full bg-cyan-300"></span>
-                          {highlight}
-                        </p>
-                      ))}
-                    </div>
-                    <div className="flex flex-wrap gap-3">
-                      {project.tools.map((tool, toolIndex) => (
-                        <span key={toolIndex} className="rounded-full bg-slate-800 px-3 py-1 text-sm text-slate-200">
-                          {tool}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+          {projects.map((project) => (
+            <article key={project.title} className="group flex flex-col rounded-[1.75rem] border border-slate-700/80 bg-slate-900/75 p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/50">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold tracking-[0.25em] text-cyan-300">{project.number}</span>
+                <span className="h-px w-16 bg-gradient-to-r from-cyan-400/60 to-transparent" />
               </div>
-            );
-          })}
+              <h3 className="mt-5 text-xl font-bold text-white">{project.title}</h3>
+              <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-300">{project.description}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {project.tech.map((item) => (
+                  <span key={item} className="rounded-full border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs text-slate-300">{item}</span>
+                ))}
+              </div>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200">
+                  <FaPlay className="text-xs" /> Watch demo <FaArrowRight className="text-xs" />
+                </a>
+                {project.github && (
+                  <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-white">
+                    <FaGithub /> Code
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

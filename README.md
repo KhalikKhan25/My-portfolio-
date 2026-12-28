@@ -1,16 +1,33 @@
-# React + Vite
+# AI Solutions Team Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React, Vite, and Tailwind CSS portfolio for an independent freelance technology team.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+Run `npm run build` to create the production build and `npm run lint` to check the source.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Contact email delivery on Vercel
 
-## Expanding the ESLint configuration
+The contact form submits to the Vercel Function at `/api/contact`. The function sends the inquiry
+through Resend; the Resend API key is used only on the server and is never included in the frontend.
+The form sends a formatted email with the sender's email set as Reply-To. Inquiries are not stored
+by this website.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Configure these environment variables in the Vercel project settings:
+
+- `RESEND_API_KEY`: a Resend API key with permission to send email. Keep it secret.
+- `INQUIRY_FROM_EMAIL`: a sender address verified in Resend, such as
+  `Portfolio Inquiries <inquiries@your-verified-domain.com>`.
+- `INQUIRY_TO_EMAIL`: optional recipient override. Defaults to `khalik2402@gmail.com`.
+
+Verify the sender domain/address with Resend, add the variables to the Vercel environments you use,
+and redeploy. Until `RESEND_API_KEY` and `INQUIRY_FROM_EMAIL` are configured, the form will clearly
+report that delivery is not configured and provide a direct email link instead.
+
+Use `vercel dev` to test the Vercel Function locally after configuring local environment variables.
+The Vite-only development server does not run Vercel Functions.

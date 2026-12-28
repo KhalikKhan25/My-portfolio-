@@ -1,31 +1,36 @@
-﻿import React from "react";
+import React from "react";
 
 function Skills() {
   const skills = [
     {
-      title: "Programming & Languages",
-      description: "Core languages used for data processing, automation, and backend systems.",
-      items: ["Python", "C++", "C", "JavaScript", "SQL"],
+      title: "Generative AI",
+      description: "LLM applications, agents, retrieval, and structured AI workflows.",
+      items: ["LangChain", "LangGraph", "RAG", "Embeddings", "Prompt Engineering", "Tool Calling"],
     },
     {
-      title: "Web & API Development",
-      description: "Building responsive UIs and fast, reliable APIs for modern applications.",
-      items: ["React", "HTML", "CSS", "Tailwind CSS", "Flask", "FastAPI"],
+      title: "Machine Learning",
+      description: "Building, evaluating, and improving predictive and deep learning systems.",
+      items: ["Scikit-learn", "TensorFlow", "PyTorch", "XGBoost", "CNN", "LSTM", "Feature Engineering"],
     },
     {
-      title: "Data Science & Analytics",
-      description: "Developing predictive models, analytics workflows, and data-driven insights.",
-      items: ["Machine Learning", "Data Analytics", "Pandas", "NumPy", "scikit-learn"],
+      title: "Data & Analytics",
+      description: "Turning raw datasets into analysis, features, dashboards, and decisions.",
+      items: ["Python", "Pandas", "NumPy", "SQL", "Power BI", "Statistics", "EDA"],
     },
     {
-      title: "Databases & BI",
-      description: "Managing data with relational and NoSQL systems plus business intelligence tools.",
-      items: ["PostgreSQL", "MySQL", "Power BI", "Tableau"],
+      title: "Backend & APIs",
+      description: "Creating reliable services for AI and data-powered applications.",
+      items: ["FastAPI", "Flask", "REST APIs", "PostgreSQL", "MySQL", "MongoDB"],
     },
     {
-      title: "Tools & Technologies",
-      description: "Productivity and collaboration tools for professional development workflows.",
-      items: ["Git", "GitHub", "VS Code"],
+      title: "LLM Ecosystem",
+      description: "Working with leading model APIs and vector search technologies.",
+      items: ["OpenAI API", "Gemini", "Claude", "Groq", "FAISS", "ChromaDB", "Qdrant"],
+    },
+    {
+      title: "Deployment & Tools",
+      description: "Shipping and maintaining projects with modern development workflows.",
+      items: ["Git", "GitHub", "Docker", "GitHub Actions", "Vercel", "Render", "Postman"],
     },
   ];
 
